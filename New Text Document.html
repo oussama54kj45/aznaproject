@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smart Watch</title>
+  <style>
+    :root{
+      --bg:#000;
+      --accent:#ff1e1e;
+      --text:#fff;
+      --card:#0a0a0a;
+      --radius:16px;
+    }
+
+    *{box-sizing:border-box;transition:all 0.3s ease;}
+    body{
+      margin:0;
+      font-family:"Poppins", Arial, sans-serif;
+      background:linear-gradient(180deg,#000,#050505,#000);
+      color:var(--text);
+      padding:20px;
+      display:flex;
+      justify-content:center;
+      animation:bgFlow 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes bgFlow{
+      0%{background:linear-gradient(180deg,#000,#070707,#000);}
+      100%{background:linear-gradient(180deg,#0b0b0b,#000,#0b0b0b);}
+    }
+
+    .wrap{max-width:1100px;width:100%;animation:fadeIn 1.2s ease;}
+    @keyframes fadeIn{
+      from{opacity:0;transform:translateY(20px);}
+      to{opacity:1;transform:translateY(0);}
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      gap:15px;
+      margin-bottom:25px;
+    }
+    .logo{
+      width:80px;
+      height:80px;
+      background:var(--accent);
+      border-radius:20px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-weight:bold;
+      color:#fff;
+      font-size:22px;
+      box-shadow:0 0 25px var(--accent);
+      animation:pulse 3s infinite ease-in-out;
+    }
+    @keyframes pulse{
+      0%,100%{box-shadow:0 0 20px var(--accent);}
+      50%{box-shadow:0 0 45px var(--accent);}
+    }
+
+    h1{
+      margin:0;
+      font-size:32px;
+      color:var(--accent);
+      text-shadow:0 0 15px rgba(255,0,0,0.6);
+      animation:titleGlow 2.5s ease-in-out infinite alternate;
+    }
+    @keyframes titleGlow{
+      from{text-shadow:0 0 10px rgba(255,0,0,0.6);}
+      to{text-shadow:0 0 25px rgba(255,0,0,1);}
+    }
+
+    main{
+      display:grid;
+      grid-template-columns:1fr;
+      gap:20px;
+      align-items:start;
+    }
+
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:20px;
+      border:1px solid rgba(255,255,255,0.05);
+      box-shadow:0 0 25px rgba(255,0,0,0.08);
+      animation:fadeRed 3s ease-in-out infinite alternate;
+    }
+    @keyframes fadeRed{
+      0%{box-shadow:0 0 15px rgba(255,0,0,0.3);}
+      100%{box-shadow:0 0 35px rgba(255,0,0,0.7);}
+    }
+
+    h2{
+      color:var(--accent);
+      margin-top:0;
+      text-transform:uppercase;
+      letter-spacing:1px;
+    }
+
+    p, li, ol{line-height:1.6;}
+
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:10px;
+      margin-top:15px;
+    }
+    .gallery img{
+      width:100%;
+      height:160px;
+      object-fit:cover;
+      border-radius:12px;
+      border:3px solid var(--accent);
+      box-shadow:0 0 20px rgba(255,0,0,0.5);
+      cursor:pointer;
+    }
+    .gallery img:hover{
+      transform:scale(1.07);
+      box-shadow:0 0 40px rgba(255,0,0,0.8);
+    }
+
+    .video-wrap{
+      margin-top:20px;
+      border-radius:12px;
+      overflow:hidden;
+      border:3px solid var(--accent);
+      box-shadow:0 0 20px rgba(255,0,0,0.5);
+    }
+    .video-wrap iframe{
+      width:100%;
+      height:230px;
+      display:block;
+    }
+    .video-wrap:hover{
+      transform:scale(1.02);
+      box-shadow:0 0 40px rgba(255,0,0,0.9);
+    }
+
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:10px;
+    }
+    .chip{
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,0.2);
+      color:#fff;
+      font-size:14px;
+      background:rgba(255,0,0,0.05);
+    }
+    .chip:hover{
+      background:var(--accent);
+      color:#000;
+      box-shadow:0 0 10px var(--accent);
+    }
+
+    footer{
+      text-align:center;
+      margin-top:35px;
+      color:#fff;
+      font-size:16px;
+      font-weight:600;
+      text-shadow:0 0 15px red;
+      animation:fadeRed 2.5s ease-in-out infinite alternate;
+    }
+
+    @media (max-width:900px){
+      .video-wrap iframe{height:200px;}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">SW</div>
+      <h1>Smart Watch</h1>
+    </header>
+
+    <main>
+      <article class="card" id="intro">
+        <h2>Introduction</h2>
+        <p>La montre intelligente (Smart Watch) est un dispositif électronique portable qui ressemble à une montre traditionnelle, mais qui intègre des technologies numériques avancées permettant d’accomplir plusieurs fonctions dépassant la simple mesure du temps.</p>
+
+        <h2>Définition</h2>
+        <p>Une montre intelligente est un appareil porté au poignet, équipé d’un écran tactile et d’un processeur interne. Elle peut se connecter à un smartphone ou fonctionner de manière autonome.</p>
+
+        <h2>Composants principaux</h2>
+        <ul>
+          <li>Processeur : responsable de l’exécution du système et des applications.</li>
+          <li>Batterie : source d’énergie dont la capacité varie selon le modèle.</li>
+          <li>Écran : souvent tactile, affichant les données numériques.</li>
+          <li>Capteurs : fréquence cardiaque, accéléromètre, capteur d’oxygène.</li>
+          <li>Système d’exploitation : Wear OS, watchOS.</li>
+          <li>Connectivité : Bluetooth, Wi-Fi, NFC, carte SIM.</li>
+        </ul>
+
+        <div class="gallery">
+          <img src="document_service_15204306_1680_5_826516684.jpg" alt="Smartwatch 1">
+          <img src="SM-L320NZS_ET-SNL32SW.webp" alt="Smartwatch 2">
+          <img src="LD0005899688_1.webp" alt="Smartwatch 3">
+          <img src="74272-60774-VA5.webp" alt="Smartwatch 4">
+        </div>
+
+        <div class="video-wrap">
+          <iframe src="https://drive.google.com/file/d/1qS6xAcA29o1DIn-LelVuksQrNxKBzFCV/view?usp=drive_link" title="Smartwatch video" frameborder="0" allowfullscreen></iframe>
+        </div>
+      </article>
+
+      <article class="card" id="fonctions">
+        <h2>Fonctions principales</h2>
+        <ul>
+          <li>Affichage de l’heure, de la date et des alarmes.</li>
+          <li>Appels et messages.</li>
+          <li>Suivi d’activité : pas, calories, distance.</li>
+          <li>Surveillance santé : fréquence cardiaque, sommeil, oxygène.</li>
+          <li>Lecture de musique, contrôle d’applications.</li>
+          <li>Paiement via NFC.</li>
+        </ul>
+
+        <h2>Domaines d’utilisation</h2>
+        <ol>
+          <li>Santé et sport.</li>
+          <li>Communication.</li>
+          <li>Éducation et travail.</li>
+          <li>Sécurité (GPS, SOS).</li>
+        </ol>
+      </article>
+
+      <article class="card" id="evolution">
+        <h2>Évolution historique</h2>
+        <p>Première génération : montres simples affichant l’heure et les notifications du smartphone.<br>
+        Deuxième génération : ajout de capteurs et d’applications basiques.<br>
+        Génération actuelle : intelligence artificielle, écrans haute résolution, autonomie totale.</p>
+
+        <h2>Marques principales</h2>
+        <div class="chips">
+          <span class="chip">Apple Watch</span>
+          <span class="chip">Samsung Galaxy Watch</span>
+          <span class="chip">Huawei</span>
+          <span class="chip">Garmin</span>
+          <span class="chip">Fitbit</span>
+        </div>
+      </article>
+
+      <article class="card" id="conclusion">
+        <h2>Conclusion</h2>
+        <p>La montre intelligente représente la fusion parfaite entre technologie et confort. Elle est devenue un outil complet pour la santé, la communication et la gestion quotidienne.</p>
+      </article>
+    </main>
+
+    <footer>
+      Membres du groupe : ❤️ Adem Boudli • Sknder Gouri • Rbaiai Montasser • Hammou Oussama ❤️
+    </footer>
+  </div>
+</body>
+</html>
+
